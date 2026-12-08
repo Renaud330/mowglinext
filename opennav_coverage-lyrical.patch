@@ -1,0 +1,588 @@
+diff --git a/opennav_coverage/include/opennav_coverage/coverage_server.hpp b/opennav_coverage/include/opennav_coverage/coverage_server.hpp
+index ccb9ec7..bf77068 100644
+--- a/opennav_coverage/include/opennav_coverage/coverage_server.hpp
++++ b/opennav_coverage/include/opennav_coverage/coverage_server.hpp
+@@ -21,8 +21,8 @@
+ #include "fields2cover.h" // NOLINT
+ 
+ #include "rclcpp/rclcpp.hpp"
+-#include "nav2_util/lifecycle_node.hpp"
+-#include "nav2_util/node_utils.hpp"
++#include "nav2_ros_common/lifecycle_node.hpp"
++#include "nav2_ros_common/node_utils.hpp"
+ #include "nav2_util/simple_action_server.hpp"
+ #include "opennav_coverage/headland_generator.hpp"
+ #include "opennav_coverage/swath_generator.hpp"
+diff --git a/opennav_coverage/include/opennav_coverage/headland_generator.hpp b/opennav_coverage/include/opennav_coverage/headland_generator.hpp
+index 99eaef0..f6148b5 100644
+--- a/opennav_coverage/include/opennav_coverage/headland_generator.hpp
++++ b/opennav_coverage/include/opennav_coverage/headland_generator.hpp
+@@ -19,10 +19,9 @@
+ #include <string>
+ 
+ #include "fields2cover.h" // NOLINT
+-
+ #include "rclcpp/rclcpp.hpp"
+-#include "nav2_util/lifecycle_node.hpp"
+-#include "nav2_util/node_utils.hpp"
++#include "nav2_ros_common/lifecycle_node.hpp"
++#include "nav2_ros_common/node_utils.hpp"
+ #include "opennav_coverage_msgs/msg/headland_mode.hpp"
+ #include "opennav_coverage/utils.hpp"
+ #include "opennav_coverage/types.hpp"
+diff --git a/opennav_coverage/include/opennav_coverage/path_generator.hpp b/opennav_coverage/include/opennav_coverage/path_generator.hpp
+index aa70984..10b5111 100644
+--- a/opennav_coverage/include/opennav_coverage/path_generator.hpp
++++ b/opennav_coverage/include/opennav_coverage/path_generator.hpp
+@@ -22,8 +22,8 @@
+ #include "fields2cover.h" // NOLINT
+ 
+ #include "rclcpp/rclcpp.hpp"
+-#include "nav2_util/lifecycle_node.hpp"
+-#include "nav2_util/node_utils.hpp"
++#include "nav2_ros_common/lifecycle_node.hpp"
++#include "nav2_ros_common/node_utils.hpp"
+ #include "opennav_coverage_msgs/msg/path_mode.hpp"
+ #include "opennav_coverage/utils.hpp"
+ #include "opennav_coverage/types.hpp"
+diff --git a/opennav_coverage/include/opennav_coverage/robot_params.hpp b/opennav_coverage/include/opennav_coverage/robot_params.hpp
+index 35ba0a2..fe418dc 100644
+--- a/opennav_coverage/include/opennav_coverage/robot_params.hpp
++++ b/opennav_coverage/include/opennav_coverage/robot_params.hpp
+@@ -21,8 +21,8 @@
+ #include "fields2cover.h" // NOLINT
+ 
+ #include "rclcpp/rclcpp.hpp"
+-#include "nav2_util/lifecycle_node.hpp"
+-#include "nav2_util/node_utils.hpp"
++#include "nav2_ros_common/lifecycle_node.hpp"
++#include "nav2_ros_common/node_utils.hpp"
+ #include "opennav_coverage/utils.hpp"
+ #include "opennav_coverage/types.hpp"
+ 
+diff --git a/opennav_coverage/include/opennav_coverage/route_generator.hpp b/opennav_coverage/include/opennav_coverage/route_generator.hpp
+index 9857ca1..eca4bb0 100644
+--- a/opennav_coverage/include/opennav_coverage/route_generator.hpp
++++ b/opennav_coverage/include/opennav_coverage/route_generator.hpp
+@@ -21,8 +21,8 @@
+ #include "fields2cover.h" // NOLINT
+ 
+ #include "rclcpp/rclcpp.hpp"
+-#include "nav2_util/lifecycle_node.hpp"
+-#include "nav2_util/node_utils.hpp"
++#include "nav2_ros_common/lifecycle_node.hpp"
++#include "nav2_ros_common/node_utils.hpp"
+ #include "opennav_coverage_msgs/msg/route_mode.hpp"
+ #include "opennav_coverage/utils.hpp"
+ #include "opennav_coverage/types.hpp"
+diff --git a/opennav_coverage/include/opennav_coverage/swath_generator.hpp b/opennav_coverage/include/opennav_coverage/swath_generator.hpp
+index 8df7642..3349d70 100644
+--- a/opennav_coverage/include/opennav_coverage/swath_generator.hpp
++++ b/opennav_coverage/include/opennav_coverage/swath_generator.hpp
+@@ -22,8 +22,8 @@
+ #include "fields2cover.h" // NOLINT
+ 
+ #include "rclcpp/rclcpp.hpp"
+-#include "nav2_util/lifecycle_node.hpp"
+-#include "nav2_util/node_utils.hpp"
++#include "nav2_ros_common/lifecycle_node.hpp"
++#include "nav2_ros_common/node_utils.hpp"
+ #include "opennav_coverage_msgs/msg/swath_mode.hpp"
+ #include "opennav_coverage/utils.hpp"
+ #include "opennav_coverage/types.hpp"
+diff --git a/opennav_coverage/include/opennav_coverage/utils.hpp b/opennav_coverage/include/opennav_coverage/utils.hpp
+index 43ead77..5cb88af 100644
+--- a/opennav_coverage/include/opennav_coverage/utils.hpp
++++ b/opennav_coverage/include/opennav_coverage/utils.hpp
+@@ -24,7 +24,7 @@
+ #include "fields2cover.h" // NOLINT
+ #include "rclcpp/rclcpp.hpp"
+ #include "opennav_coverage/types.hpp"
+-#include "nav2_util/node_utils.hpp"
++#include "nav2_ros_common/node_utils.hpp"
+ #include "nav2_util/geometry_utils.hpp"
+ #include "geometry_msgs/msg/point32.hpp"
+ 
+diff --git a/opennav_coverage/test/CMakeLists.txt b/opennav_coverage/test/CMakeLists.txt
+index 6ce3486..237e8be 100644
+--- a/opennav_coverage/test/CMakeLists.txt
++++ b/opennav_coverage/test/CMakeLists.txt
+@@ -2,7 +2,7 @@
+ ament_add_gtest(test_utils
+   test_utils.cpp
+ )
+-ament_target_dependencies(test_utils
++ament_target_dependencies_modern(test_utils
+   ${dependencies}
+ )
+ target_link_libraries(test_utils
+@@ -13,7 +13,7 @@ target_link_libraries(test_utils
+ ament_add_gtest(test_robot
+   test_robot.cpp
+ )
+-ament_target_dependencies(test_robot
++ament_target_dependencies_modern(test_robot
+   ${dependencies}
+ )
+ target_link_libraries(test_robot
+@@ -24,7 +24,7 @@ target_link_libraries(test_robot
+ ament_add_gtest(test_viz
+   test_viz.cpp
+ )
+-ament_target_dependencies(test_viz
++ament_target_dependencies_modern(test_viz
+   ${dependencies}
+ )
+ target_link_libraries(test_viz
+@@ -35,7 +35,7 @@ target_link_libraries(test_viz
+ ament_add_gtest(test_headland
+   test_headland.cpp
+ )
+-ament_target_dependencies(test_headland
++ament_target_dependencies_modern(test_headland
+   ${dependencies}
+ )
+ target_link_libraries(test_headland
+@@ -46,7 +46,7 @@ target_link_libraries(test_headland
+ ament_add_gtest(test_swath
+   test_swath.cpp
+ )
+-ament_target_dependencies(test_swath
++ament_target_dependencies_modern(test_swath
+   ${dependencies}
+ )
+ target_link_libraries(test_swath
+@@ -57,7 +57,7 @@ target_link_libraries(test_swath
+ ament_add_gtest(test_route
+   test_route.cpp
+ )
+-ament_target_dependencies(test_route
++ament_target_dependencies_modern(test_route
+   ${dependencies}
+ )
+ target_link_libraries(test_route
+@@ -68,7 +68,7 @@ target_link_libraries(test_route
+ ament_add_gtest(test_path
+   test_path.cpp
+ )
+-ament_target_dependencies(test_path
++ament_target_dependencies_modern(test_path
+   ${dependencies}
+ )
+ target_link_libraries(test_path
+@@ -79,7 +79,7 @@ target_link_libraries(test_path
+ ament_add_gtest(test_server
+   test_server.cpp
+ )
+-ament_target_dependencies(test_server
++ament_target_dependencies_modern(test_server
+   ${dependencies}
+ )
+ target_link_libraries(test_server
+diff --git a/opennav_coverage/test/test_headland.cpp b/opennav_coverage/test/test_headland.cpp
+index 84b928c..eed658a 100644
+--- a/opennav_coverage/test/test_headland.cpp
++++ b/opennav_coverage/test/test_headland.cpp
+@@ -15,7 +15,7 @@
+ #include "gtest/gtest.h"
+ #include "rclcpp/rclcpp.hpp"
+ #include "opennav_coverage/headland_generator.hpp"
+-#include "tf2/utils.h"
++#include "tf2/utils.hpp"
+ #include "fields2cover/utils/random.h"
+ 
+ // Luckily, F2C has very high test coverage so we only need to test what we touch
+diff --git a/opennav_coverage/test/test_path.cpp b/opennav_coverage/test/test_path.cpp
+index e0b7563..049698f 100644
+--- a/opennav_coverage/test/test_path.cpp
++++ b/opennav_coverage/test/test_path.cpp
+@@ -18,7 +18,7 @@
+ #include "opennav_coverage/route_generator.hpp"
+ #include "opennav_coverage/swath_generator.hpp"
+ #include "opennav_coverage/path_generator.hpp"
+-#include "tf2/utils.h"
++#include "tf2/utils.hpp"
+ #include "fields2cover/utils/random.h"
+ 
+ // Luckily, F2C has very high test coverage so we only need to test what we touch
+diff --git a/opennav_coverage/test/test_robot.cpp b/opennav_coverage/test/test_robot.cpp
+index 227f600..f33e4a4 100644
+--- a/opennav_coverage/test/test_robot.cpp
++++ b/opennav_coverage/test/test_robot.cpp
+@@ -15,7 +15,7 @@
+ #include "gtest/gtest.h"
+ #include "rclcpp/rclcpp.hpp"
+ #include "opennav_coverage/robot_params.hpp"
+-#include "tf2/utils.h"
++#include "tf2/utils.hpp"
+ 
+ // Luckily, F2C has very high test coverage so we only need to test what we touch
+ 
+diff --git a/opennav_coverage/test/test_route.cpp b/opennav_coverage/test/test_route.cpp
+index ac11d3e..5c8d803 100644
+--- a/opennav_coverage/test/test_route.cpp
++++ b/opennav_coverage/test/test_route.cpp
+@@ -17,7 +17,7 @@
+ #include "opennav_coverage/robot_params.hpp"
+ #include "opennav_coverage/route_generator.hpp"
+ #include "opennav_coverage/swath_generator.hpp"
+-#include "tf2/utils.h"
++#include "tf2/utils.hpp"
+ #include "fields2cover/utils/random.h"
+ 
+ // Luckily, F2C has very high test coverage so we only need to test what we touch
+diff --git a/opennav_coverage/test/test_swath.cpp b/opennav_coverage/test/test_swath.cpp
+index 997cec1..173ac33 100644
+--- a/opennav_coverage/test/test_swath.cpp
++++ b/opennav_coverage/test/test_swath.cpp
+@@ -16,7 +16,7 @@
+ #include "rclcpp/rclcpp.hpp"
+ #include "opennav_coverage/robot_params.hpp"
+ #include "opennav_coverage/swath_generator.hpp"
+-#include "tf2/utils.h"
++#include "tf2/utils.hpp"
+ #include "fields2cover/utils/random.h"
+ 
+ // Luckily, F2C has very high test coverage so we only need to test what we touch
+diff --git a/opennav_coverage/test/test_utils.cpp b/opennav_coverage/test/test_utils.cpp
+index fd8b63f..26a158f 100644
+--- a/opennav_coverage/test/test_utils.cpp
++++ b/opennav_coverage/test/test_utils.cpp
+@@ -17,7 +17,7 @@
+ #include "gtest/gtest.h"
+ #include "rclcpp/rclcpp.hpp"
+ #include "opennav_coverage/utils.hpp"
+-#include "tf2/utils.h"
++#include "tf2/utils.hpp"
+ #include "ament_index_cpp/get_package_share_directory.hpp"
+ 
+ // Luckily, F2C has very high test coverage so we only need to test what we touch
+diff --git a/opennav_coverage/test/test_viz.cpp b/opennav_coverage/test/test_viz.cpp
+index 1c5f63c..df06e84 100644
+--- a/opennav_coverage/test/test_viz.cpp
++++ b/opennav_coverage/test/test_viz.cpp
+@@ -15,7 +15,7 @@
+ #include "gtest/gtest.h"
+ #include "rclcpp/rclcpp.hpp"
+ #include "opennav_coverage/visualizer.hpp"
+-#include "tf2/utils.h"
++#include "tf2/utils.hpp"
+ 
+ // Luckily, F2C has very high test coverage so we only need to test what we touch
+ 
+diff --git a/opennav_coverage_bt/CMakeLists.txt b/opennav_coverage_bt/CMakeLists.txt
+index 3d3aade..0ff7f74 100644
+--- a/opennav_coverage_bt/CMakeLists.txt
++++ b/opennav_coverage_bt/CMakeLists.txt
+@@ -1,7 +1,37 @@
+-cmake_minimum_required(VERSION 3.5)
++cmake_minimum_required(VERSION 3.10)
+ project(opennav_coverage_bt)
+ 
+ find_package(ament_cmake REQUIRED)
++
++function(ament_target_dependencies_modern target)
++  foreach(dep ${ARGN})
++    if(NOT dep STREQUAL "PUBLIC" AND NOT dep STREQUAL "PRIVATE" AND NOT dep STREQUAL "INTERFACE")
++      set(_matched FALSE)
++      foreach(_suffix "" "_core" "_lib" "_common")
++        if(TARGET ${dep}::${dep}${_suffix})
++          target_link_libraries(${target} ${dep}::${dep}${_suffix})
++          set(_matched TRUE)
++          break()
++        endif()
++      endforeach()
++      if(NOT _matched)
++        if(${dep}_INCLUDE_DIRS)
++          target_include_directories(${target} PUBLIC ${${dep}_INCLUDE_DIRS})
++        endif()
++        if(${dep}_LIBRARIES)
++          target_link_libraries(${target} ${${dep}_LIBRARIES})
++        endif()
++        if(${dep}_DEFINITIONS)
++          target_compile_options(${target} PUBLIC ${${dep}_DEFINITIONS})
++        endif()
++        if(NOT ${dep}_INCLUDE_DIRS AND NOT ${dep}_LIBRARIES)
++          message(WARNING "ament_target_dependencies_modern: aucune cible ni variable trouvee pour '${dep}' sur la cible '${target}'")
++        endif()
++      endif()
++    endif()
++  endforeach()
++endfunction()
++
+ find_package(rclcpp REQUIRED)
+ find_package(rclcpp_action REQUIRED)
+ find_package(std_msgs REQUIRED)
+@@ -16,8 +46,8 @@ find_package(behaviortree_cpp REQUIRED)
+ 
+ # potentially replace with nav2_common, nav2_package()
+ set(CMAKE_CXX_STANDARD 17)
+-add_compile_options(-Wall -Wextra -Wpedantic -Werror -Wdeprecated -fPIC -Wshadow -Wnull-dereference)
+-
++add_compile_options(-Wall -Wextra -Wpedantic -fPIC -Wshadow -Wnull-dereference)
++#  -Wdeprecated
+ include_directories(
+   include
+ )
+@@ -42,7 +72,7 @@ add_library(opennav_cancel_complete_coverage_action_bt_node SHARED src/cancel_co
+ list(APPEND plugin_libs opennav_cancel_complete_coverage_action_bt_node)
+ 
+ foreach(bt_plugin ${plugin_libs})
+-  ament_target_dependencies(${bt_plugin} ${dependencies})
++  ament_target_dependencies_modern(${bt_plugin} ${dependencies})
+   target_compile_definitions(${bt_plugin} PRIVATE BT_PLUGIN_EXPORT)
+ endforeach()
+ 
+diff --git a/opennav_coverage_bt/test/CMakeLists.txt b/opennav_coverage_bt/test/CMakeLists.txt
+index 5f7e08d..7e9a4df 100644
+--- a/opennav_coverage_bt/test/CMakeLists.txt
++++ b/opennav_coverage_bt/test/CMakeLists.txt
+@@ -1,9 +1,9 @@
+ # Cancel test
+ ament_add_gtest(test_cancel_complete_coverage test_cancel_complete_coverage.cpp)
+ target_link_libraries(test_cancel_complete_coverage opennav_cancel_complete_coverage_action_bt_node)
+-ament_target_dependencies(test_cancel_complete_coverage ${dependencies})
++ament_target_dependencies_modern(test_cancel_complete_coverage ${dependencies})
+ 
+ # Make command test
+ ament_add_gtest(test_compute_coverage_path test_compute_coverage_path.cpp)
+ target_link_libraries(test_compute_coverage_path opennav_compute_complete_coverage_action_bt_node)
+-ament_target_dependencies(test_compute_coverage_path ${dependencies})
++ament_target_dependencies_modern(test_compute_coverage_path ${dependencies})
+diff --git a/opennav_coverage_msgs/CMakeLists.txt b/opennav_coverage_msgs/CMakeLists.txt
+index 757644b..4908ec5 100644
+--- a/opennav_coverage_msgs/CMakeLists.txt
++++ b/opennav_coverage_msgs/CMakeLists.txt
+@@ -1,4 +1,4 @@
+-cmake_minimum_required(VERSION 3.5)
++cmake_minimum_required(VERSION 3.10)
+ project(opennav_coverage_msgs)
+ 
+ find_package(ament_cmake REQUIRED)
+diff --git a/opennav_coverage_navigator/CMakeLists.txt b/opennav_coverage_navigator/CMakeLists.txt
+index cee16e3..722f112 100644
+--- a/opennav_coverage_navigator/CMakeLists.txt
++++ b/opennav_coverage_navigator/CMakeLists.txt
+@@ -1,7 +1,37 @@
+-cmake_minimum_required(VERSION 3.5)
++cmake_minimum_required(VERSION 3.10)
+ project(opennav_coverage_navigator)
+ 
+ find_package(ament_cmake REQUIRED)
++
++function(ament_target_dependencies_modern target)
++  foreach(dep ${ARGN})
++    if(NOT dep STREQUAL "PUBLIC" AND NOT dep STREQUAL "PRIVATE" AND NOT dep STREQUAL "INTERFACE")
++      set(_matched FALSE)
++      foreach(_suffix "" "_core" "_lib" "_common")
++        if(TARGET ${dep}::${dep}${_suffix})
++          target_link_libraries(${target} ${dep}::${dep}${_suffix})
++          set(_matched TRUE)
++          break()
++        endif()
++      endforeach()
++      if(NOT _matched)
++        if(${dep}_INCLUDE_DIRS)
++          target_include_directories(${target} PUBLIC ${${dep}_INCLUDE_DIRS})
++        endif()
++        if(${dep}_LIBRARIES)
++          target_link_libraries(${target} ${${dep}_LIBRARIES})
++        endif()
++        if(${dep}_DEFINITIONS)
++          target_compile_options(${target} PUBLIC ${${dep}_DEFINITIONS})
++        endif()
++        if(NOT ${dep}_INCLUDE_DIRS AND NOT ${dep}_LIBRARIES)
++          message(WARNING "ament_target_dependencies_modern: aucune cible ni variable trouvee pour '${dep}' sur la cible '${target}'")
++        endif()
++      endif()
++    endif()
++  endforeach()
++endfunction()
++
+ find_package(rclcpp REQUIRED)
+ find_package(rclcpp_action REQUIRED)
+ find_package(std_msgs REQUIRED)
+@@ -15,7 +45,7 @@ find_package(opennav_coverage_msgs REQUIRED)
+ 
+ # potentially replace with nav2_common, nav2_package()
+ set(CMAKE_CXX_STANDARD 17)
+-add_compile_options(-Wall -Wextra -Wpedantic -Werror -Wdeprecated -fPIC -Wnull-dereference)
++add_compile_options(-Wall -Wextra -Wpedantic  -Wdeprecated -fPIC -Wnull-dereference)
+ 
+ include_directories(
+   include
+@@ -39,7 +69,7 @@ include_directories(
+ )
+ 
+ add_library(opennav_coverage_navigator SHARED src/coverage_navigator.cpp)
+-ament_target_dependencies(opennav_coverage_navigator ${dependencies})
++ament_target_dependencies_modern(opennav_coverage_navigator ${dependencies})
+ 
+ pluginlib_export_plugin_description_file(nav2_core navigator_plugins.xml)
+ 
+diff --git a/opennav_coverage_navigator/test/CMakeLists.txt b/opennav_coverage_navigator/test/CMakeLists.txt
+index 340dcba..a72f557 100644
+--- a/opennav_coverage_navigator/test/CMakeLists.txt
++++ b/opennav_coverage_navigator/test/CMakeLists.txt
+@@ -1,3 +1,3 @@
+ ament_add_gtest(test_coverage_navigator test_coverage_navigator.cpp)
+ target_link_libraries(test_coverage_navigator opennav_coverage_navigator)
+-ament_target_dependencies(test_coverage_navigator ${dependencies})
++ament_target_dependencies_modern(test_coverage_navigator ${dependencies})
+diff --git a/opennav_coverage_navigator/test/test_coverage_navigator.cpp b/opennav_coverage_navigator/test/test_coverage_navigator.cpp
+index e5bdc2d..aecd020 100644
+--- a/opennav_coverage_navigator/test/test_coverage_navigator.cpp
++++ b/opennav_coverage_navigator/test/test_coverage_navigator.cpp
+@@ -15,7 +15,7 @@
+ #include "gtest/gtest.h"
+ #include "rclcpp/rclcpp.hpp"
+ #include "opennav_coverage_navigator/coverage_navigator.hpp"
+-#include "tf2/utils.h"
++#include "tf2/utils.hpp"
+ #include "tf2_ros/buffer.h"
+ #include "tf2_ros/create_timer_ros.h"
+ #include "tf2_ros/transform_listener.h"
+diff --git a/opennav_row_coverage/CMakeLists.txt b/opennav_row_coverage/CMakeLists.txt
+index 2125c62..35c161b 100644
+--- a/opennav_row_coverage/CMakeLists.txt
++++ b/opennav_row_coverage/CMakeLists.txt
+@@ -1,7 +1,37 @@
+-cmake_minimum_required(VERSION 3.5)
++cmake_minimum_required(VERSION 3.10)
+ project(opennav_row_coverage)
+ 
+ find_package(ament_cmake REQUIRED)
++
++function(ament_target_dependencies_modern target)
++  foreach(dep ${ARGN})
++    if(NOT dep STREQUAL "PUBLIC" AND NOT dep STREQUAL "PRIVATE" AND NOT dep STREQUAL "INTERFACE")
++      set(_matched FALSE)
++      foreach(_suffix "" "_core" "_lib" "_common")
++        if(TARGET ${dep}::${dep}${_suffix})
++          target_link_libraries(${target} ${dep}::${dep}${_suffix})
++          set(_matched TRUE)
++          break()
++        endif()
++      endforeach()
++      if(NOT _matched)
++        if(${dep}_INCLUDE_DIRS)
++          target_include_directories(${target} PUBLIC ${${dep}_INCLUDE_DIRS})
++        endif()
++        if(${dep}_LIBRARIES)
++          target_link_libraries(${target} ${${dep}_LIBRARIES})
++        endif()
++        if(${dep}_DEFINITIONS)
++          target_compile_options(${target} PUBLIC ${${dep}_DEFINITIONS})
++        endif()
++        if(NOT ${dep}_INCLUDE_DIRS AND NOT ${dep}_LIBRARIES)
++          message(WARNING "ament_target_dependencies_modern: aucune cible ni variable trouvee pour '${dep}' sur la cible '${target}'")
++        endif()
++      endif()
++    endif()
++  endforeach()
++endfunction()
++
+ find_package(rclcpp REQUIRED)
+ find_package(rclcpp_components REQUIRED)
+ find_package(rclcpp_lifecycle REQUIRED)
+@@ -13,7 +43,7 @@ find_package(tinyxml2 REQUIRED)
+ 
+ # potentially replace with nav2_common, nav2_package()
+ set(CMAKE_CXX_STANDARD 17)
+-add_compile_options(-Wall -Wextra -Wpedantic -Werror -Wdeprecated -fPIC -Wshadow -Wnull-dereference)
++add_compile_options(-Wall -Wextra -Wpedantic  -Wdeprecated -fPIC -Wshadow -Wnull-dereference)
+ 
+ include_directories(
+   include
+@@ -42,7 +72,7 @@ add_library(${library_name} SHARED
+   src/row_coverage_server.cpp
+ )
+ 
+-ament_target_dependencies(${library_name}
++ament_target_dependencies_modern(${library_name}
+   ${dependencies}
+ )
+ 
+@@ -54,7 +84,7 @@ add_executable(${executable_name}
+ 
+ target_link_libraries(${executable_name} ${library_name})
+ 
+-ament_target_dependencies(${executable_name}
++ament_target_dependencies_modern(${executable_name}
+   ${dependencies}
+ )
+ 
+diff --git a/opennav_row_coverage/include/opennav_row_coverage/row_coverage_server.hpp b/opennav_row_coverage/include/opennav_row_coverage/row_coverage_server.hpp
+index d75ff5b..36278b3 100644
+--- a/opennav_row_coverage/include/opennav_row_coverage/row_coverage_server.hpp
++++ b/opennav_row_coverage/include/opennav_row_coverage/row_coverage_server.hpp
+@@ -22,7 +22,7 @@
+ 
+ #include "rclcpp/rclcpp.hpp"
+ #include "nav2_util/lifecycle_node.hpp"
+-#include "nav2_util/node_utils.hpp"
++//#include "nav2_util/node_utils.hpp"
+ #include "nav2_util/simple_action_server.hpp"
+ #include "opennav_row_coverage/row_swath_generator.hpp"
+ #include "opennav_coverage/route_generator.hpp"
+diff --git a/opennav_row_coverage/include/opennav_row_coverage/row_swath_generator.hpp b/opennav_row_coverage/include/opennav_row_coverage/row_swath_generator.hpp
+index 0b241c8..5266907 100644
+--- a/opennav_row_coverage/include/opennav_row_coverage/row_swath_generator.hpp
++++ b/opennav_row_coverage/include/opennav_row_coverage/row_swath_generator.hpp
+@@ -22,7 +22,7 @@
+ 
+ #include "opennav_row_coverage/types.hpp"
+ #include "rclcpp/rclcpp.hpp"
+-#include "nav2_util/node_utils.hpp"
++//#include "nav2_util/node_utils.hpp"
+ #include "opennav_coverage/utils.hpp"
+ #include "opennav_row_coverage/utils.hpp"
+ 
+diff --git a/opennav_row_coverage/test/CMakeLists.txt b/opennav_row_coverage/test/CMakeLists.txt
+index de769ff..03c5fff 100644
+--- a/opennav_row_coverage/test/CMakeLists.txt
++++ b/opennav_row_coverage/test/CMakeLists.txt
+@@ -2,7 +2,7 @@
+ ament_add_gtest(test_swath_generator
+   test_swath_generator.cpp
+ )
+-ament_target_dependencies(test_swath_generator
++ament_target_dependencies_modern(test_swath_generator
+   ${dependencies}
+ )
+ target_link_libraries(test_swath_generator
+@@ -13,7 +13,7 @@ target_link_libraries(test_swath_generator
+ ament_add_gtest(test_utils
+   test_utils.cpp
+ )
+-ament_target_dependencies(test_utils
++ament_target_dependencies_modern(test_utils
+   ${dependencies}
+ )
+ target_link_libraries(test_utils
+diff --git a/opennav_row_coverage/test/test_server.cpp b/opennav_row_coverage/test/test_server.cpp
+index 086f405..747cace 100644
+--- a/opennav_row_coverage/test/test_server.cpp
++++ b/opennav_row_coverage/test/test_server.cpp
+@@ -16,7 +16,7 @@
+ #include "rclcpp/rclcpp.hpp"
+ #include "rclcpp_lifecycle/lifecycle_node.hpp"
+ #include "opennav_coverage/coverage_server.hpp"
+-#include "tf2/utils.h"
++#include "tf2/utils.hpp"
+ #include "ament_index_cpp/get_package_share_directory.hpp"
+ 
+ // Luckily, F2C has very high test coverage so we only need to test what we touch
+diff --git a/opennav_row_coverage/test/test_utils.cpp b/opennav_row_coverage/test/test_utils.cpp
+index 264df40..ed0e524 100644
+--- a/opennav_row_coverage/test/test_utils.cpp
++++ b/opennav_row_coverage/test/test_utils.cpp
+@@ -17,7 +17,7 @@
+ #include "gtest/gtest.h"
+ #include "rclcpp/rclcpp.hpp"
+ #include "opennav_row_coverage/utils.hpp"
+-#include "tf2/utils.h"
++#include "tf2/utils.hpp"
+ #include "ament_index_cpp/get_package_share_directory.hpp"
+ 
+ class RosLockGuard
